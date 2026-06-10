@@ -10,6 +10,39 @@ body{
     text-align:center;
 }
 
+/* ONLY ICON SHAKES */
+
+#alarmIcon{
+    display:inline-block;
+}
+
+.shake{
+    animation:shake 0.5s infinite;
+}
+
+@keyframes shake{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    25%{
+        transform:rotate(-15deg);
+    }
+
+    50%{
+        transform:rotate(15deg);
+    }
+
+    75%{
+        transform:rotate(-15deg);
+    }
+
+    100%{
+        transform:rotate(0deg);
+    }
+
+}
 .clock{
     width:300px;
     height:300px;
@@ -20,11 +53,55 @@ body{
     margin:auto;
 }
 
+/* CLOCK NUMBERS */
+
+.number{
+    position:absolute;
+    font-size:22px;
+    font-weight:bold;
+    color:#222;
+}
+
+.number1{ top:25px; right:75px; }
+.number2{ top:70px; right:30px; }
+.number3{ top:135px; right:10px; }
+.number4{ bottom:70px; right:30px; }
+.number5{ bottom:25px; right:75px; }
+.number6{ bottom:5px; left:145px; }
+.number7{ bottom:25px; left:75px; }
+.number8{ bottom:70px; left:30px; }
+.number9{ top:135px; left:10px; }
+.number10{ top:70px; left:20px; }
+.number11{ top:25px; left:70px; }
+.number12{ top:5px; left:140px; }
+
+/* SMALL TICK LINES */
+
+.clock::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:
+    repeating-conic-gradient(
+        #000 0deg 2deg,
+        transparent 2deg 6deg
+    );
+    mask:radial-gradient(
+        transparent 75%,
+        black 76%
+    );
+}
+
+/* HANDS */
+
 .hand{
     position:absolute;
     left:50%;
     bottom:50%;
     transform-origin: bottom;
+    z-index:5;
 }
 
 .hour{
@@ -54,6 +131,7 @@ body{
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
+    z-index:10;
 }
 
 .digital{

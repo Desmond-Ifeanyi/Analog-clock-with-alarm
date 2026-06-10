@@ -7,13 +7,20 @@ const digitalTime = document.getElementById("digitalTime");
 const alarmInput = document.getElementById("alarmTime");
 const setAlarmBtn = document.getElementById("setAlarmBtn");
 const alarmList = document.getElementById("alarmList");
+const alarmIcon =
+    document.getElementById("alarmIcon");
+const alarmSound =
+    document.getElementById("alarmSound");
 
 const alarms = [];
 
-/*
-    CALLBACK FUNCTION
-*/
+/* ALARM CALLBACK */
 function ringAlarm(alarmTime) {
+
+    alarmSound.play();
+
+    /* SHAKE ONLY ICON */
+    alarmIcon.classList.add("shake");
 
     alert(`⏰ Alarm Triggered: ${alarmTime}`);
 
@@ -37,15 +44,29 @@ function renderAlarms() {
 
     alarms.forEach(alarm => {
 
-        const div = document.createElement("div");
+        const div =
+            document.createElement("div");
 
         div.className = "alarm-item";
 
-        div.textContent = `Alarm: ${alarm.time}`;
+        div.innerHTML = `
+            Alarm: ${alarm.time}
+            <button onclick="stopAlarm()">
+                Stop
+            </button>
+        `;
 
         alarmList.appendChild(div);
 
     });
+
+}
+
+function stopAlarm() {
+
+    alarmSound.pause();
+
+    alarmSound.currentTime = 0;
 
 }
 
@@ -100,24 +121,38 @@ function checkAlarms() {
 
             alarm.triggered = true;
 
-            /*
-                EXECUTE CALLBACK
-            */
             alarm.callback(alarm.time);
+
+        }
+
+        /* STOP AFTER TIME PASSES */
+
+        if(
+            alarm.triggered &&
+            currentTime !== alarm.time
+        ){
+
+            alarmSound.pause();
+
+            alarmSound.currentTime = 0;
+
+            alarmIcon.classList.remove("shake");
 
         }
 
     });
 
 }
-
 setAlarmBtn.addEventListener("click", () => {
 
     const time = alarmInput.value;
 
     if(!time) {
+
         alert("Select a time");
+
         return;
+
     }
 
     addAlarm(
@@ -130,46 +165,3 @@ setAlarmBtn.addEventListener("click", () => {
 setInterval(updateClock, 1000);
 
 updateClock();
-// Where is the Callback?
-// When you create an alarm:
-addAlarm(
-    time,
-    ringAlarm
-);
-// You are passing:
-// ringAlarmas a callback.
-// The clock stores it:
-alarms.push({
-    time,
-    callback
-});
-// Later...
-
-if(alarm.time === currentTime)
-    // the clock executes:
-alarm.callback(alarm.time);
-// which becomes:
-ringAlarm(alarm.time);
-
-// Real-World Interpretation
-// Think of the clock as a receptionist.
-// You tell the receptionist:
-// Wake me up at 7:00 AM.The receptionist writes down:
-// Time: 07:00
-// Action: Wake JohnThe action is the callback.
-// When the time arrives:
-// 07:00 reachedthe receptionist performs the action:
-// Wake JohnIn JavaScript:
-callback();
-
-// Next Level Challenge
-// Instead of using alert(), create multiple callback actions:
-addAlarm("08:00", playSound);
-
-addAlarm("09:30", sendNotification);
-
-addAlarm("10:00", flashScreen);
-// Now the clock becomes a generic scheduler:
-// Time reached
-//     ↓
-// Execute callback

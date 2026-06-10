@@ -8,10 +8,28 @@
 
 <div class="container">
 
-    <h1>⏰ Analog Clock</h1>
+    <h1>
+    <span id="alarmIcon">⏰</span>
+    Analog Clock
+</h1>
+   
+    <div class="clock" id="clock">
 
-    <div class="clock">
+        <!-- CLOCK NUMBERS -->
+        <div class="number number1">1</div>
+        <div class="number number2">2</div>
+        <div class="number number3">3</div>
+        <div class="number number4">4</div>
+        <div class="number number5">5</div>
+        <div class="number number6">6</div>
+        <div class="number number7">7</div>
+        <div class="number number8">8</div>
+        <div class="number number9">9</div>
+        <div class="number number10">10</div>
+        <div class="number number11">11</div>
+        <div class="number number12">12</div>
 
+        <!-- CLOCK HANDS -->
         <div id="hour" class="hand hour"></div>
         <div id="minute" class="hand minute"></div>
         <div id="second" class="hand second"></div>
@@ -40,6 +58,11 @@
     <div id="alarmList"></div>
 
 </div>
+
+<!-- ALARM SOUND -->
+<audio id="alarmSound" loop>
+    <source src="alarm.mp3" type="audio/mpeg">
+</audio>
 
 <script src="script.js"></script>
 
